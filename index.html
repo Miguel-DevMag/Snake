@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Metadados principais -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jogo da Cobrinha - Snake Game desenvolvido em HTML5, CSS e JavaScript">
+    <meta name="theme-color" content="#0f172a">
+    <title>Jogo da Cobrinha - Snake Game</title>
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Modais de Jogo -->
+
+    <!-- Modal Inicial -->
+    <div id="startModal" class="modal active" role="dialog" aria-labelledby="startTitle">
+        <div class="modal-content">
+            <h2 id="startTitle" class="modal-title">🐍 Jogo da Cobrinha</h2>
+            <p class="modal-description">Controle a cobra, colete maçãs e alcance novas conquistas.</p>
+            <button id="startButton" class="primary-button" aria-label="Iniciar novo jogo">Iniciar Jogo</button>
+        </div>
+    </div>
+
+    <!-- Modal de Game Over -->
+    <div id="gameOverModal" class="modal" role="dialog" aria-labelledby="gameOverTitle">
+        <div class="modal-content">
+            <h2 id="gameOverTitle" class="modal-title">Fim de Jogo</h2>
+            <p class="modal-description">Sua pontuação final foi:</p>
+            <div id="finalScore" class="modal-score" aria-label="Pontuação final">0</div>
+            <button id="restartButton" class="primary-button" aria-label="Reiniciar jogo">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <!-- Modal de Vitória -->
+    <div id="victoryModal" class="modal" role="dialog" aria-labelledby="victoryTitle">
+        <div class="modal-content">
+            <h2 id="victoryTitle" class="modal-title">🎉 Parabéns!</h2>
+            <p class="modal-description">Você alcançou a conquista máxima e é um verdadeiro mestre da cobrinha!</p>
+            <button id="victoryRestartButton" class="primary-button" aria-label="Iniciar novo jogo">Novo Jogo</button>
+        </div>
+    </div>
+
+    <!-- Contêiner Principal do Jogo -->
+    <main class="game-container" role="main">
+        <!-- Cabeçalho -->
+        <header class="game-header">
+            <h1 class="game-title">🐍 Jogo da Cobrinha</h1>
+        </header>
+
+        <!-- Painel HUD (Heads-Up Display) - Informações do jogo -->
+        <section class="hud" aria-label="Informações do jogo">
+            <div class="info-card">
+                <span class="label">Pontuação</span>
+                <span id="score" class="info-value" aria-label="Pontuação atual">0</span>
+            </div>
+            <div class="info-card">
+                <span class="label">Maçãs</span>
+                <span id="apples" class="info-value" aria-label="Total de maçãs coletadas">0</span>
+            </div>
+            <div class="info-card">
+                <span class="label">Recorde</span>
+                <span id="record" class="info-value" aria-label="Recorde pessoal">0</span>
+            </div>
+            <div class="info-card">
+                <span class="label">Nível</span>
+                <span id="level" class="info-value" aria-label="Nível atual">1</span>
+            </div>
+        </section>
+
+        <!-- Painel de Conquistas -->
+        <section class="achievement-panel" aria-label="Progresso de conquistas">
+            <div class="achievement-header">
+                <span>Conquista Atual</span>
+                <span id="achievement" class="achievement-name">Iniciante</span>
+            </div>
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </section>
+
+        <!-- Canvas do Jogo -->
+        <section class="canvas-container">
+            <canvas 
+                id="gameCanvas" 
+                class="game-canvas"
+                width="600" 
+                height="288" 
+                tabindex="0"
+                role="img"
+                aria-label="Área do jogo da cobrinha"
+            ></canvas>
+        </section>
+
+        <!-- Controles para Mobile -->
+        <section class="mobile-controls" aria-label="Controles do jogo para dispositivos móveis">
+            <button class="control-button control-button--up" data-direction="UP" aria-label="Mover cobra para cima">▲</button>
+            <div class="horizontal-controls">
+                <button class="control-button control-button--left" data-direction="LEFT" aria-label="Mover cobra para esquerda">◀</button>
+                <button class="control-button control-button--down" data-direction="DOWN" aria-label="Mover cobra para baixo">▼</button>
+                <button class="control-button control-button--right" data-direction="RIGHT" aria-label="Mover cobra para direita">▶</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Script do Jogo -->
+    <script src="script.js" defer></script>
+</body>
+</html>
